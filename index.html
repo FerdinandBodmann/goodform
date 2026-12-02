@@ -79,18 +79,35 @@ dialog.narrow{width:min(420px,94vw)}.auth{padding:26px;display:flex;flex-directi
 .ufile{aspect-ratio:435/230;border-radius:7px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;overflow:hidden}.palettes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.palchip{display:flex;align-items:center;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:30px;background:var(--card);font-size:11px;white-space:nowrap}.palchip:hover{border-color:var(--muted)}
 .palchip i{width:16px;height:16px;border-radius:50%;border:2px solid var(--card);margin-right:-6px}.palchip i:nth-of-type(4){margin-right:6px}
 .nav{overflow-x:auto;scrollbar-width:none}
-.pb{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;gap:16px;border-top:1px solid var(--line);padding:24px 0 70px;align-items:start}
+body.pb-mode .shell{max-width:none;padding:0 14px}body.pb-mode footer{display:none}body.pb-mode .topbar{height:56px;gap:30px}body.pb-mode .nav{gap:22px}
+@media(min-width:1001px){html:has(body.pb-mode){overflow:hidden}}
+.pb{--pbl:264px;--pbr:304px;display:grid;grid-template-columns:var(--pbl) minmax(0,1fr) var(--pbr);height:calc(100vh - 56px);height:calc(100dvh - 56px);padding:12px 0;align-items:stretch;border-top:1px solid var(--line)}
+@media(min-width:1800px){.pb{--pbl:290px;--pbr:332px}}
+.pb.nol{--pbl:0px}.pb.nol #bLib{display:none}.pb.nor{--pbr:0px}.pb.nor #bSet{display:none}
+.pb>*{min-height:0}.pb .lm-panel{position:static;max-height:none;height:100%;overflow:auto;padding:14px;gap:10px;scrollbar-width:thin}
+#bLib{grid-column:1;margin-right:12px}.pb-main{grid-column:2}#bSet{grid-column:3;margin-left:12px}
+.pb-main{display:flex;flex-direction:column;min-width:0;height:100%}
+.pb-frame{flex:1;min-height:0;background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:0;display:flex;justify-content:center;overflow:auto}
+.pb-frame iframe{width:100%;height:100%;border:0;border-radius:11px;background:#fff;transition:width .25s}
+.pb-frame.tab,.pb-frame.mob{padding:14px 0}.pb-frame.tab iframe,.pb-frame.mob iframe{border-radius:8px;box-shadow:0 2px 14px #0002;max-width:100%}.pb-frame.tab iframe{width:820px}.pb-frame.mob iframe{width:390px}
+.pb-bar .btn.sm.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}.pb-bar .pane{padding:7px 10px;font-size:14px;line-height:1}
+.pb-side details.grp{border-top:1px solid var(--line);padding-top:2px}.pb-side details.grp:first-child{border-top:0;padding-top:0}
+.pb-side details.grp[open]{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.pb-side details.grp>summary{cursor:pointer;font:10px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 0;list-style:none;display:flex;justify-content:space-between;gap:8px}
+.pb-side details.grp>summary::-webkit-details-marker{display:none}.pb-side details.grp>summary::after{content:'+'}.pb-side details.grp[open]>summary::after{content:'–'}
+.bw{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.bw .btn{padding:8px 0;text-align:center}.sec .sz{font:9px 'DM Mono',monospace;color:var(--muted);margin-right:4px;white-space:nowrap}
+@media(max-width:1000px){.pb{grid-template-columns:1fr;height:auto}#bLib,.pb-main,#bSet{grid-column:auto}.pb-main{height:80vh}.pb .lm-panel{height:auto;max-height:60vh}#bLib{margin:0 0 12px}#bSet{margin:12px 0 0}}
 .pb-side .blk{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px}.pb-side .blk:hover{border-color:var(--muted)}.pb-side .blk[hidden]{display:none}.libgrp .blk{margin-bottom:4px}.libcat{margin:8px 0 4px!important}
 .bfind{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:12px}.libgrp summary{cursor:pointer;font:10px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:8px 0 4px}
 .pb-side input[type=color]{width:100%;height:28px;border:1px solid var(--line);border-radius:6px;background:none;padding:2px}.pb-side .row{grid-template-columns:76px minmax(0,1fr)}.pb-side .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pb-bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.pb-bar input{flex:1;min-width:140px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);font-size:13px}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:var(--card);padding:7px 12px;font-size:12px}.seg button.on{background:var(--btn);color:var(--btnt)}
-.pb-frame{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;justify-content:center}
-.pb-frame iframe{width:100%;height:calc(100vh - 170px);min-height:520px;border:0;border-radius:6px;background:#fff;box-shadow:0 2px 14px #0002;transition:width .25s}.pb-frame.mob iframe{width:390px}
+
+
 .secs{display:flex;flex-direction:column;gap:2px}.sec{display:flex;align-items:center;gap:1px;padding:2px 2px 2px 8px;border-radius:7px}.sec.on{background:var(--chip)}
 .sec>button:first-child{flex:1;text-align:left;border:0;background:none;padding:6px 0;font-size:12px}.sec .ib{width:24px;height:24px;border:0;background:none;border-radius:5px;font-size:12px;color:var(--soft);padding:0}.sec .ib:hover{background:var(--line);color:var(--ink)}.sec .ib:disabled{opacity:.3;cursor:default}.sec .ib.on{background:var(--btn);color:var(--btnt)}
 .sec{cursor:grab}.sec.dragging{opacity:.4}.sec.drag-before{box-shadow:inset 0 2px 0 var(--btn)}.sec.drag-after{box-shadow:inset 0 -2px 0 var(--btn)}
-@media(max-width:1100px){.pb{grid-template-columns:1fr}.pb .lm-panel{position:static;max-height:none}}
+
 .pal-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin:8px 0}
 .cpick{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0}
 .cpick input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer;flex:none}
@@ -1156,7 +1173,7 @@ const SEARCH_ICON='<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circ
 const views={
 explore:()=>hero('The little library for lovely things','Start with something good.','Thoughtful design presets, ready to make your own.',`<div class="hero-note">${DATA.length} presets · ${CATS.length} categories <span style="color:var(--dot)">✳</span></div>`)+`<section class="controls"><label class="search">${SEARCH_ICON}<input id="search" type="search" placeholder="Find your next starting point…" value="${esc(q)}" aria-label="Search presets"></label><div class="filters">${['All',...CATS].map(c=>`<button class="filter${c===cat?' active':''}" data-cat="${c}">${c==='All'?'All presets':c}<span class="n">${c==='All'?DATA.length:DATA.filter(x=>x.c===c).length}</span></button>`).join('')}</div><label class="sort">Sort by <select id="sort">${['Popular','Newest','A–Z'].map(o=>`<option${o===sort?' selected':''}>${o}</option>`).join('')}</select></label><span class="count" id="count"></span></section>`+gridHTML(filtered()),
 components:()=>hero('Components','Copy, paste, ship.','Navbars, menus, buttons, cards and complete CSS kits: liquid glass, neumorphism, brutalism and more. Plain HTML and CSS, no framework.',`<div class="hero-note">${COMPS.length} components · ${COMPS.filter(x=>x.file).length} CSS kits <span style="color:var(--dot)">✳</span></div>`)+`<section class="controls"><div class="filters">${['All',...CCATS].map(c=>`<button class="filter${c===ccat?' active':''}" data-ccat="${c}">${c==='All'?'All components':c}<span class="n">${c==='All'?COMPS.length:COMPS.filter(x=>x.c===c).length}</span></button>`).join('')}</div><span class="count" id="count" data-unit="COMPONENTS" style="margin-left:auto"></span></section>`+cgridHTML(COMPS.filter(x=>ccat==='All'||x.c===ccat)),
-builder:()=>bLocked()||hero('Page builder','Build a homepage in minutes.','Pick a starter, add sections, click any text to edit it and choose a palette. Download one finished HTML file when you’re done.')+`<section class="pb"><aside class="lm-panel pb-side" id="bLib"></aside><div><div class="pb-bar"><input id="bTitle" value="${esc(BS.title)}" aria-label="Page title" placeholder="Page title"><div class="seg"><button data-bdev="desk" class="on">Desktop</button><button data-bdev="mob">Phone</button></div><button class="btn sm" data-bexp="copy">Copy HTML</button><button class="btn sm primary" data-bexp="dl">Download .html</button></div><div class="pb-frame" id="bWrap"><iframe id="bFrame" title="Page preview"></iframe></div></div><aside class="lm-panel pb-side" id="bSet"></aside></section>`,
+builder:()=>bLocked()||`<section class="pb" id="pb"><aside class="lm-panel pb-side" id="bLib"></aside><div class="pb-main"><div class="pb-bar"><button class="btn sm pane" data-bpane="l" title="Show / hide the library" aria-label="Toggle library">◧</button><input id="bTitle" value="${esc(BS.title)}" aria-label="Page title" placeholder="Page title"><div class="seg"><button data-bdev="desk" class="on">Desktop</button><button data-bdev="tab">Tablet</button><button data-bdev="mob">Phone</button></div><button class="btn sm" data-bgrid title="Show the 12-column grid over the page">▦ Grid</button><button class="btn sm" data-bexp="copy">Copy HTML</button><button class="btn sm primary" data-bexp="dl">Download .html</button><button class="btn sm pane" data-bpane="r" title="Show / hide the settings" aria-label="Toggle settings">◨</button></div><div class="pb-frame" id="bWrap"><iframe id="bFrame" title="Page preview"></iframe></div></div><aside class="lm-panel pb-side" id="bSet"></aside></section>`,
 logo:()=>hero('Logo maker','Build your mark.','Shapes, text and a pen tool, all real vectors. Export SVG or PNG, or save it to your account with Pro.')+`<section class="lm"><div class="lm-tools">${LG_TOOLS.map(([t,i,l])=>`<button data-tool="${t}" title="${l}" aria-label="${l}" class="${t===lgTool?'on':''}">${i}</button>`).join('')}<button data-lg="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button></div><div class="lm-stage"><svg id="lmSvg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo canvas"></svg></div><aside class="lm-panel" id="lmPanel"></aside></section>`,
 community:()=>hero('Community','Made by Pro members.','Logos, images and CSS shared by the people who use Good Form. Free to download.')+'<div class="ruled"><main class="grid" id="community"><div class="empty">Loading…</div></main></div>',
 admin:()=>hero('Admin','Manage accounts.','Grant or revoke Pro for any account. Changes apply immediately.')+(me&&me.admin?`<section class="controls"><label class="search">${SEARCH_ICON}<input id="adminSearch" type="search" placeholder="Search name or email…" aria-label="Search users"></label><span class="count" id="adminCount" style="margin-left:auto"></span></section>`:'')+'<div id="adminBody" class="ruled"></div>',
@@ -1167,7 +1184,7 @@ saved:()=>{const items=DATA.filter(x=>saved.has(x.t));return hero('Saved',items.
 about:()=>hero('About','A small library, made with care.','Good Form is a growing set of design presets — websites, posts, decks, résumés and more — each built to be copied, tweaked and shipped.')+`<section class="page"><div class="prose"><p>Every preset is plain HTML and CSS. No framework, no build step, no account. Hit <b>Copy preset</b> and you get a single self-contained page with its fonts and palette, ready to paste into whatever you’re making.</p><p>Each one is designed around a real job: a café that needs a homepage on Friday, a founder with a pitch on Monday, a designer updating their résumé at midnight. If it doesn’t help someone start, it doesn’t go in.</p><h2>How to use them</h2><p>Browse by category or collection, open a preset to see it large, copy a colour straight from its palette, then copy or download the HTML. Saved presets stay in your browser for next time.</p></div><div class="facts"><div><b>${DATA.length}</b><span>Presets</span></div><div><b>${COMPS.length}</b><span>Components</span></div><div><b>${CATS.length}</b><span>Categories</span></div><div><b>${COLL.length}</b><span>Collections</span></div></div></section>`,
 pro:()=>hero('Good Form Pro','More good things, every month.','Everything in the free library, plus new drops and the tools to make them yours.')+`<section class="plans"><div class="plan"><div class="eyebrow">Free</div><h3>Library</h3><div class="price">€0<small> forever</small></div><ul><li>All ${DATA.length} presets</li><li>Copy & download HTML</li><li>Save favourites</li><li>Logo maker with SVG & PNG export</li></ul><a class="btn" href="#/explore">Start browsing</a></div><div class="plan hot"><div class="eyebrow">Pro</div><h3>Studio</h3><div class="price">€6<small> / month</small></div><ul><li>Page builder with HTML export</li><li>Upload & share files with the community</li><li>Save logos to your account</li><li>New presets every month</li><li>Commercial license</li></ul>${me&&me.pro?'<a class="btn primary" href="#/account">You’re Pro ✓ Go to uploads</a><button class="btn" data-portal>Manage billing</button>':me?'<button class="btn primary" data-checkout>Get Pro — €6/mo</button>':'<button class="btn primary" data-auth="signup">Create account to get Pro</button>'}</div></section>`};
 
-function route(){const[,page='explore',id]=location.hash.split('/');const key=views[page]?page:'explore';$('#view').innerHTML=key==='c'?views.c(id):views[key]();const nav=key==='c'?'collections':key;document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.page===nav));setCount();$('.acct')?.removeAttribute('open');({account:loadAccount,community:loadCommunity,logo:initLogo,builder:initBuilder,admin:()=>loadAdmin('')})[key]?.();document.title=(key==='explore'?'':nav[0].toUpperCase()+nav.slice(1)+' — ')+'Good Form';window.scrollTo(0,0)}
+function route(){const[,page='explore',id]=location.hash.split('/');const key=views[page]?page:'explore';$('#view').innerHTML=key==='c'?views.c(id):views[key]();document.body.classList.toggle('pb-mode',key==='builder'&&!bLocked());const nav=key==='c'?'collections':key;document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.page===nav));setCount();$('.acct')?.removeAttribute('open');({account:loadAccount,community:loadCommunity,logo:initLogo,builder:initBuilder,admin:()=>loadAdmin('')})[key]?.();document.title=(key==='explore'?'':nav[0].toUpperCase()+nav.slice(1)+' — ')+'Good Form';window.scrollTo(0,0)}
 function open(x){cur=x;dlg.className='';if(!list.includes(x))list=DATA;const rel=DATA.filter(r=>r.c===x.c&&r!==x).slice(0,4),on=saved.has(x.t);
 dlg.innerHTML=`<div class="dlg"><div class="dlg-stage">${stage(pv(x))}</div><aside><div class="dlg-top"><div class="eyebrow">${x.c} · ${x.s}</div><div class="dlg-nav"><button class="icon-btn" data-step="-1" aria-label="Previous preset">←</button><button class="icon-btn" data-step="1" aria-label="Next preset">→</button><button class="icon-btn" data-close aria-label="Close">✕</button></div></div><h2>${x.t}</h2><p>${x.h} ${x.p}</p><dl><dt>Layout</dt><dd>${x.l[0].toUpperCase()+x.l.slice(1)}</dd><dt>Headings</dt><dd>${fname(x.f)}</dd><dt>Body</dt><dd>${fname(bfk(x))}</dd><dt>Added</dt><dd>${new Date(x.d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</dd></dl>${colorEditor(pv(x).pal.map((h,i)=>[`data-pc="${i}"`,ROLES[i],h]))}<div class="dlg-actions"><button class="btn primary" data-copy="${x.t}">Copy HTML</button><button class="btn" data-dl="${x.t}">Download .html</button><button class="btn" data-fav="${x.t}" aria-pressed="${on}">${on?'♥ Saved':'♡ Save'}</button></div>${rel.length?`<div><div class="eyebrow">More ${x.c.toLowerCase()}</div><div class="related">${rel.map(r=>`<button class="filter" data-open="${r.t}">${r.t}</button>`).join('')}</div></div>`:''}</aside></div>`;
 if(!dlg.open)dlg.showModal()}
@@ -1243,21 +1260,35 @@ const BFONTS=[['Editorial serif',"'Instrument Serif',Georgia,serif","'DM Sans',s
 ['System',"system-ui,sans-serif","system-ui,sans-serif",700,'']];
 const BASE_CSS=`*{box-sizing:border-box}html{scroll-behavior:smooth}[id]{scroll-margin-top:84px}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 var(--bf);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}section{padding:96px 0}
-h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);line-height:1.08;letter-spacing:-.025em;margin:0}h1{font-size:clamp(42px,6.4vw,76px)}h2{font-size:clamp(32px,4.2vw,50px)}
+h1,h2,h3{font-family:var(--hf);font-weight:var(--hw);line-height:1.08;letter-spacing:-.025em;margin:0}h1{font-size:clamp(36px,min(6.4vw,9cqw),76px)}h2{font-size:clamp(28px,min(4.2vw,6.4cqw),50px)}
 p{margin:0}.muted{color:var(--muted)}.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .btn{display:inline-block;padding:14px 22px;border-radius:var(--r);background:var(--accent);color:var(--on);text-decoration:none;font-weight:600;border:1px solid transparent;transition:transform .15s,opacity .15s}.btn:hover{transform:translateY(-1px);opacity:.92}
 .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media (max-width:760px){section{padding:64px 0}.split,.grid3,.grid4{grid-template-columns:1fr!important;gap:32px!important}}`;
-const EDIT_CSS=`html{scroll-behavior:auto!important}[data-b]{position:relative}[data-b]:hover{outline:2px dashed rgba(79,107,255,.55);outline-offset:-2px}[data-b].sel{outline:2px solid #4f6bff;outline-offset:-2px}
-[data-f]{cursor:text;border-radius:3px}[data-f]:hover{box-shadow:0 0 0 2px rgba(79,107,255,.35)}[data-f]:focus{outline:2px solid #4f6bff;outline-offset:3px}[data-f]:empty{display:inline-block;min-width:3em;min-height:1em;background:rgba(79,107,255,.15)}`;
+.pg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap,0px);max-width:var(--pw,none);margin:0 auto;padding:0 var(--pp,0px)}
+.pg>*{grid-column:1/-1;min-width:0;container-type:inline-size}
+@container (max-width:760px){.split,.grid3,.grid4{grid-template-columns:1fr!important;gap:32px!important}}
+@media (max-width:760px){section{padding:64px 0}.split,.grid3,.grid4{grid-template-columns:1fr!important;gap:32px!important}.pg{grid-template-columns:minmax(0,1fr)}.pg>*{grid-column:1/-1!important;grid-row:auto!important}}`;
+const EDIT_CSS=`html{scroll-behavior:auto!important}[data-b]:hover{outline:2px dashed rgba(79,107,255,.55);outline-offset:-2px}[data-b].sel{outline:2px solid #4f6bff;outline-offset:-2px}
+[data-f]{cursor:text;border-radius:3px}[data-f]:hover{box-shadow:0 0 0 2px rgba(79,107,255,.35)}[data-f]:focus{outline:2px solid #4f6bff;outline-offset:3px}[data-f]:empty{display:inline-block;min-width:3em;min-height:1em;background:rgba(79,107,255,.15)}
+.pg{position:relative}.pg:empty{min-height:70vh;display:grid;place-items:center}.pg:empty::before{content:'Drag a section here, or add one from the library';color:#8a8a85;font:15px system-ui,sans-serif}
+.gf-ov{position:absolute;inset:0;padding:inherit;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap,0px);pointer-events:none;z-index:40;grid-column:auto!important;grid-row:auto!important;container-type:normal}
+.gf-ov i{background:rgba(79,107,255,.07);box-shadow:inset 1px 0 rgba(79,107,255,.3),inset -1px 0 rgba(79,107,255,.3)}
+#gf-ui{position:absolute;left:0;top:0;width:0;height:0;z-index:9999;font:12px/1 system-ui,sans-serif}#gf-ui *{box-sizing:border-box}
+.gf-tb{position:absolute;display:flex;align-items:center;gap:2px;padding:4px;background:#1b1c22;color:#fff;border-radius:9px;box-shadow:0 6px 20px rgba(0,0,0,.35);white-space:nowrap;user-select:none}
+.gf-tb button,.gf-tb .gf-grip{border:0;background:none;color:#fff;font:inherit;padding:7px 8px;border-radius:6px;cursor:pointer;min-width:26px}
+.gf-tb button:hover,.gf-tb .gf-grip:hover{background:rgba(255,255,255,.14)}.gf-tb button.on{background:#4f6bff}
+.gf-grip{cursor:grab!important;letter-spacing:-2px;touch-action:none}.gf-nm{padding:0 8px;opacity:.75;max-width:150px;overflow:hidden;text-overflow:ellipsis}.gf-sep{display:inline-block;width:1px;height:16px;background:rgba(255,255,255,.2);margin:0 3px}
+.gf-h{position:absolute;display:block;width:14px;height:48px;border-radius:7px;background:#4f6bff;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:ew-resize;touch-action:none}
+.gf-ind{position:absolute;background:#4f6bff;box-shadow:0 0 0 3px rgba(79,107,255,.3);border-radius:3px;pointer-events:none;z-index:10000}
+.gf-over{outline:2px solid rgba(79,107,255,.6)!important;outline-offset:-2px}.gf-dragging{opacity:.45}body.gf-moving,body.gf-moving *{cursor:grabbing!important;user-select:none}`;
 const lnk=(f,ks)=>ks.map(k=>`<a href="#" data-f="${k}">${f[k]}</a>`).join('');
 const BLOCKS={
 nav:{name:'Navbar',cat:'Navigation',f:{logo:'Northwind',l1:'Product',l2:'Pricing',l3:'About',cta:'Get started'},
  html:f=>`<header class="b-nav"><div class="wrap"><a class="logo" href="#" data-f="logo">${f.logo}</a><nav>${lnk(f,['l1','l2','l3'])}</nav><a class="btn" href="#" data-f="cta">${f.cta}</a></div></header>`,
  css:`.b-nav{padding:18px 0;border-bottom:1px solid var(--line)}.b-nav .wrap{display:flex;align-items:center;gap:32px}.b-nav .logo{font-family:var(--hf);font-size:22px;font-weight:700;color:var(--text);text-decoration:none}.b-nav nav{display:flex;gap:26px;margin-left:auto}.b-nav nav a{color:var(--muted);text-decoration:none}.b-nav nav a:hover{color:var(--text)}.b-nav .btn{padding:10px 16px}@media (max-width:760px){.b-nav nav{display:none}.b-nav .btn{margin-left:auto}}`},
-'nav-pill':{name:'Floating navbar',cat:'Navigation',f:{logo:'Harbor',l1:'Menu',l2:'Visit',l3:'Story',cta:'Book a table'},
+'nav-pill':{name:'Floating navbar',cat:'Navigation',pin:1,f:{logo:'Harbor',l1:'Menu',l2:'Visit',l3:'Story',cta:'Book a table'},
  html:f=>`<header class="b-pill"><div class="wrap"><div class="bar"><a class="logo" href="#" data-f="logo">${f.logo}</a><nav>${lnk(f,['l1','l2','l3'])}</nav><a class="btn" href="#" data-f="cta">${f.cta}</a></div></div></header>`,
  css:`.b-pill{padding:16px 0;position:sticky;top:0;z-index:5}.b-pill .bar{display:flex;align-items:center;gap:28px;padding:10px 10px 10px 24px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08)}.b-pill .logo{font-family:var(--hf);font-size:20px;font-weight:700;color:var(--text);text-decoration:none}.b-pill nav{display:flex;gap:22px;margin-left:auto}.b-pill nav a{color:var(--muted);text-decoration:none}.b-pill .btn{border-radius:999px;padding:10px 18px}@media (max-width:760px){.b-pill nav{display:none}.b-pill .btn{margin-left:auto}}`},
 'hero-center':{name:'Hero · centred',cat:'Hero',f:{eyebrow:'New · Version 2.0',title:'Ship your best work, faster.',text:'Northwind brings planning, docs and feedback into one calm place, so your team can focus on what matters.',cta:'Start free trial',cta2:'Book a demo'},
@@ -1301,9 +1332,10 @@ saas:{name:'SaaS product',pal:0,font:1,radius:12,blocks:['nav','hero-center','lo
 cafe:{name:'Café or shop',pal:6,font:3,radius:20,blocks:['nav-pill','hero-split','split','testimonial','cta','footer'],f:{testimonial:{quote:'“The best flat white in town, and the view is free.”',name:'Sam K.',role:'Regular since 2019'},cta:{title:'Come say hello.',text:'Harbour lot 3 · open every day 7–17.',cta:'Get directions'},footer:{logo:'Harbor',text:'Coffee by the water since 1987.',copy:'© 2026 Harbor Café'}}},
 portfolio:{name:'Portfolio',pal:1,font:0,radius:4,blocks:['nav','hero-big','features','testimonial','cta','footer'],f:{nav:{logo:'Mara Lindqvist',l1:'Work',l2:'Services',l3:'About',cta:'Get in touch'},features:{eyebrow:'Services',title:'How I can help.',a1:'Product design',b1:'From first sketch to shipped interface.',a2:'Design systems',b2:'Components and rules your team will actually use.',a3:'Prototyping',b3:'Clickable ideas you can test this week.'},testimonial:{quote:'“Mara made our product feel twice as simple without removing a single feature.”',name:'Jonas Weber',role:'PM at Kite'},cta:{title:'Have a project in mind?',text:'I’m booking new work for early 2027.',cta:'Say hello'},footer:{logo:'Mara Lindqvist',text:'Product designer in Stockholm.',copy:'© 2026 Mara Lindqvist'}}}};
 const bId=()=>Math.random().toString(36).slice(2,9); // stable section id, so links survive reordering
-const bStarter=k=>{const s=STARTERS[k];return {title:s.name,pal:PALETTES[s.pal].slice(1),font:s.font,radius:s.radius,blocks:s.blocks.map(t=>({id:bId(),type:t,f:{...(s.f?.[t]||{})}}))}};
+const bStarter=k=>{const s=STARTERS[k];return {title:s.name,pal:PALETTES[s.pal].slice(1),font:s.font,radius:s.radius,grid:{w:0,gap:0,pad:0},blocks:s.blocks.map(t=>({id:bId(),type:t,f:{...(s.f?.[t]||{})}}))}};
 let BS=store.get('gf-builder',null);
 if(!BS||!Array.isArray(BS.blocks)||!Array.isArray(BS.pal))BS=bStarter('saas');
+BS.grid={w:0,gap:0,pad:0,...BS.grid}; // 12-column page grid: boxed width (0 = full), gap and edge padding in px
 if(BS.bg===undefined){const old=BS.blocks.find(b=>b.pagebg);BS.bg=old?byC(old.type.slice(old.type.indexOf(':')+1))?.t||null:null}
 // library sections: any component ("comp:<title>") or Explore preset ("preset:<title>") dropped into the page
 const libSplit=type=>{const i=type.indexOf(':');return [type.slice(0,i),type.slice(i+1)]};
@@ -1336,7 +1368,7 @@ BS.blocks=BS.blocks.filter(b=>BLOCKS[b.type]||libItem(b.type));BS.blocks.forEach
 function bAnchors(){const seen={},out={};for(const b of BS.blocks){const base=slug(BLOCKS[b.type]?BLOCKS[b.type].name.split(' · ')[0]:libSplit(b.type)[1])||'section';seen[base]=(seen[base]||0)+1;out[b.id]=seen[base]>1?`${base}-${seen[base]}`:base}return out}
 // link values: "@<section id>", "#top" or a URL; anything else (e.g. javascript:) falls back to "#"
 const bHref=(v,anchors)=>!v?'#':v==='#top'?'#top':v[0]==='@'?(anchors[v.slice(1)]?'#'+anchors[v.slice(1)]:'#'):/^(https?:|mailto:|tel:|\/|#)/i.test(v)?v:'#';
-function bLinkify(html,b,anchors,edit){const t=document.createElement('template');t.innerHTML=html;const root=t.content.firstElementChild;if(root)root.id=anchors[b.id];
+function bLinkify(html,b,anchors,edit){const t=document.createElement('template');t.innerHTML=html;const root=t.content.firstElementChild;if(root){root.id=anchors[b.id];const bi=BS.blocks.indexOf(b),cs=bCell(b,bi),old=root.getAttribute('style');if(cs)root.setAttribute('style',(old?old.replace(/;?\s*$/,';'):'')+cs);if(edit)root.setAttribute('data-b',bi)}
  t.content.querySelectorAll('a').forEach((a,i)=>{a.setAttribute('href',bHref(b.links?.[i],anchors));if(edit)a.setAttribute('data-li',i)});return t.innerHTML}
 function bLinkList(i){const b=BS.blocks[i],B=BLOCKS[b.type],html=B?B.html(Object.fromEntries(Object.entries({...B.f,...b.f}).map(([k,v])=>[k,esc(v)]))):bLib(b,false)?.html||'';
  const t=document.createElement('template');t.innerHTML=html;return [...t.content.querySelectorAll('a')].map((a,j)=>({i:j,text:a.textContent.trim()}))}
@@ -1348,22 +1380,23 @@ let bSel=-1,bY=0,bScrollTo=null;
 const bSave=()=>store.set('gf-builder',BS);
 function bPage(edit){const F=BFONTS[BS.font]||BFONTS[0];
  const parts=BS.blocks.map(b=>{const B=BLOCKS[b.type];if(!B)return bLib(b,edit);const f=Object.fromEntries(Object.entries({...B.f,...b.f}).map(([k,v])=>[k,esc(v)]));return {key:b.type,html:B.html(f),css:B.css}});
- const anchors=bAnchors(),body=parts.map((p,i)=>{const h=bLinkify(p.html,BS.blocks[i],anchors,edit);return edit?`<div data-b="${i}">${h.replace(/<details(?! open)/g,'<details open')}</div>`:h}).join('\n');
+ const anchors=bAnchors(),cells=parts.map((p,i)=>{const h=bLinkify(p.html,BS.blocks[i],anchors,edit);return edit?h.replace(/<details(?! open)/g,'<details open'):h}),pin=bPin(0),rest=cells.slice(pin?1:0),
+  body=(pin?cells[0]+'\n':'')+`<main class="pg">${rest.length?'\n'+rest.join('\n')+'\n':''}</main>`; // a pinned (sticky) header sits above the grid so it stays stuck for the whole page
  const css=[...new Map(parts.map(p=>[p.key,p.css])).values()].join('\n')+bPageBg();
  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(BS.title||'Homepage')}</title>${F[4]?`<link href="https://fonts.googleapis.com/css2?${F[4]}&display=swap" rel="stylesheet">`:''}
-<style>:root{${BVARS.map((k,i)=>`${k}:${BS.pal[i]}`).join(';')};--hf:${F[1]};--bf:${F[2]};--hw:${F[3]};--r:${BS.radius}px;--line:color-mix(in srgb,var(--text) 12%,transparent)}
+<style>:root{${BVARS.map((k,i)=>`${k}:${BS.pal[i]}`).join(';')};--hf:${F[1]};--bf:${F[2]};--hw:${F[3]};--r:${BS.radius}px;--gap:${BS.grid.gap}px;--pw:${BS.grid.w?BS.grid.w+'px':'none'};--pp:${BS.grid.pad}px;--line:color-mix(in srgb,var(--text) 12%,transparent)}
 ${BASE_CSS}
 ${css}${edit?'\n'+EDIT_CSS:''}</style></head><body id="top">
 ${body}
 </body></html>`}
-const bExport=()=>bPage(false).replace(/ data-(f|ti|li)="\w+"/g,'');
+const bExport=()=>bPage(false).replace(/ data-(f|ti|li|b)="\w+"/g,'');
 const bVar=(k,v)=>$('#bFrame')?.contentDocument?.documentElement.style.setProperty(k,v);
 function bRender(){const fr=$('#bFrame');if(!fr)return;bY=fr.contentWindow?.scrollY||0;fr.srcdoc=bPage(true)}
 function bChanged(){bSave();bRender();bPanel()}
 // components, presets and the page background are coloured when the page is built, so a palette change rebuilds the preview (debounced while dragging a colour)
 let bRecolorT;const bLibRecolor=()=>{if(!BS.blocks.some(b=>!BLOCKS[b.type]))return;clearTimeout(bRecolorT);bRecolorT=setTimeout(bRender,150)};
 function bSelect(i,scroll){const changed=bSel!==i;bSel=i;if(changed)bPanel();else document.querySelectorAll('.sec').forEach((s,j)=>s.classList.toggle('on',j===i));const d=$('#bFrame')?.contentDocument;if(!d)return;
- d.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('sel',+x.dataset.b===i));if(scroll)d.querySelector(`[data-b="${i}"]`)?.scrollIntoView({behavior:'smooth',block:'start'})}
+ d.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('sel',+x.dataset.b===i));if(scroll)d.querySelector(`[data-b="${i}"]`)?.scrollIntoView({behavior:'smooth',block:'start'});bUI()}
 // inline editing: the preview is a same-origin iframe, so its text edits write straight back into the page state
 function bWire(){const fr=$('#bFrame'),d=fr?.contentDocument;if(!d||!d.body)return;
  d.querySelectorAll('[data-f],[data-ti]').forEach(el=>{el.setAttribute('contenteditable','plaintext-only');if(el.contentEditable!=='plaintext-only')el.contentEditable='true';el.spellcheck=false});
@@ -1371,27 +1404,42 @@ function bWire(){const fr=$('#bFrame'),d=fr?.contentDocument;if(!d||!d.body)retu
   if(el.dataset.f!=null)blk.f[el.dataset.f]=txt;else (blk.t=blk.t||{})[el.dataset.ti]=txt;bSave()});
  d.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest?.('[data-f],[data-ti]')){e.preventDefault();e.target.blur()}});
  d.addEventListener('click',e=>{const a=e.target.closest('a[data-li]');if(a&&(e.ctrlKey||e.metaKey)){const h=a.getAttribute('href');if(h.length>1&&h[0]==='#')d.getElementById(h.slice(1))?.scrollIntoView({behavior:'smooth'})}
-  if(e.target.closest('a,summary,button'))e.preventDefault();const bl=e.target.closest('[data-b]');if(bl)bSelect(+bl.dataset.b,false)});
+  if(e.target.closest('a,summary,button'))e.preventDefault();const bl=e.target.closest('[data-b]');if(bl)bSelect(+bl.dataset.b,false);else if(!e.target.closest('#gf-ui'))bSelect(-1,false)});
  if(bScrollTo!=null){d.querySelector(`[data-b="${bScrollTo}"]`)?.scrollIntoView({block:'start'});bScrollTo=null}else fr.contentWindow.scrollTo(0,bY);
- bSelect(bSel,false)}
-const libList=(items,kind)=>[...new Set(items.map(x=>x.c))].map(c=>`<p class="lm-hint libcat">${c}</p>${items.filter(x=>x.c===c).map(x=>`<button class="blk" data-badd="${kind}:${x.t}">+ ${x.t}</button>`).join('')}`).join('');
+ bWireUI(fr,d);bSelect(bSel,false)}
+const libList=(items,kind)=>[...new Set(items.map(x=>x.c))].map(c=>`<p class="lm-hint libcat">${c}</p>${items.filter(x=>x.c===c).map(x=>`<button class="blk" draggable="true" data-badd="${kind}:${x.t}">+ ${x.t}</button>`).join('')}`).join('');
 // the library panel is built once so open groups and the search stay put while you add sections
 function bLibPanel(){const L=$('#bLib'),cats=[...new Set(Object.values(BLOCKS).map(b=>b.cat))];
- L.innerHTML=`<div class="eyebrow">Start from</div><div class="lm-btns">${Object.entries(STARTERS).map(([k,s])=>`<button class="btn sm" data-bstart="${k}">${s.name}</button>`).join('')}</div><input class="bfind" data-bfind placeholder="Search all sections…" aria-label="Search sections">${cats.map(c=>`<div class="eyebrow" style="margin-top:6px">${c}</div>${Object.entries(BLOCKS).filter(([,b])=>b.cat===c).map(([k,b])=>`<button class="blk" data-badd="${k}">+ ${b.name}</button>`).join('')}`).join('')}
+ L.innerHTML=`<div class="eyebrow">Start from</div><div class="lm-btns">${Object.entries(STARTERS).map(([k,s])=>`<button class="btn sm" data-bstart="${k}">${s.name}</button>`).join('')}</div><input class="bfind" data-bfind placeholder="Search all sections…" aria-label="Search sections">${cats.map(c=>`<div class="eyebrow" style="margin-top:6px">${c}</div>${Object.entries(BLOCKS).filter(([,b])=>b.cat===c).map(([k,b])=>`<button class="blk" draggable="true" data-badd="${k}">+ ${b.name}</button>`).join('')}`).join('')}
 <details class="libgrp"><summary>Components · ${COMPS.length}</summary>${libList(COMPS,'comp')}</details><details class="libgrp"><summary>Presets from Explore · ${DATA.length}</summary>${libList(DATA,'preset')}</details>`}
-function bPanel(){const R=$('#bSet');if(!R)return;const n=BS.blocks.length,bgKits=COMPS.filter(c=>c.pageFx);
- R.innerHTML=`<div class="eyebrow">Palette</div><div class="palettes" style="margin-top:0">${PALETTES.map((P,i)=>`<button class="palchip" data-bpal="${i}">${[1,3,5,7].map(j=>`<i style="background:${P[j]}"></i>`).join('')}${P[0]}</button>`).join('')}</div>
+const bOpen={layout:true,page:true,sections:true,links:false,style:false};
+function bPanel(){const R=$('#bSet');if(!R)return;const n=BS.blocks.length,bgKits=COMPS.filter(c=>c.pageFx),b=BS.blocks[bSel],g=BS.grid,o=k=>bOpen[k]?' open':'';
+ const pin=b&&bPin(bSel),s=+b?.span||12;
+ const layout=b?`<details class="grp" data-k="layout"${o('layout')}><summary>Layout · ${esc(bName(b))}</summary>${pin?'<p class="lm-hint">A floating navbar stays pinned to the top, so it always spans the full page.</p>':`<div class="bw">${BPRE.map(([k,l])=>`<button class="btn sm${s===k?' on':''}" data-bw="${k}" title="${k} of 12 columns">${l}</button>`).join('')}</div>
+<div class="row"><span>Width <b id="bSpanV">${s}/12</b></span><input type="range" data-bl="span" min="1" max="12" value="${s}" aria-label="Width in columns"></div>
+<div class="row"><span>Start col</span><select data-bl="col" aria-label="Start column"><option value="0">Auto</option>${[...Array(12)].map((_,k)=>`<option value="${k+1}"${b.col===k+1?' selected':''}>${k+1}</option>`).join('')}</select></div>
+<div class="row"><span>Row span</span><select data-bl="rows" aria-label="Row span">${[1,2,3,4].map(k=>`<option value="${k}"${(+b.rows||1)===k?' selected':''}>${k}</option>`).join('')}</select></div>
+<div class="row"><span>Align</span><select data-bl="al" aria-label="Vertical alignment">${[['','Fill'],['start','Top'],['center','Middle'],['end','Bottom']].map(([v,l])=>`<option value="${v}"${(b.al||'')===v?' selected':''}>${l}</option>`).join('')}</select></div>
+<p class="lm-hint">On the page: drag the blue edge handles to resize, drag ⠿ to move, and drop on another section’s left or right edge to put them side by side.</p>`}</details>`:'';
+ R.innerHTML=`${layout}<details class="grp" data-k="page"${o('page')}><summary>Page grid</summary>
+<div class="row"><span>Width</span><select data-bpg="w" aria-label="Page width">${[[0,'Full width'],[1440,'1440 px'],[1280,'1280 px'],[1140,'1140 px'],[960,'960 px']].map(([v,l])=>`<option value="${v}"${g.w===v?' selected':''}>${l}</option>`).join('')}</select></div>
+<div class="row"><span>Gap</span><input type="range" data-bpg="gap" min="0" max="64" value="${g.gap}" aria-label="Gap between sections"></div>
+<div class="row"><span>Edge space</span><input type="range" data-bpg="pad" min="0" max="96" value="${g.pad}" aria-label="Space at the page edges"></div>
+<p class="lm-hint">Sections sit on a 12-column grid. Full-width ones span all 12; make them narrower and they flow side by side. Use ▦ Grid in the top bar to see the columns.</p></details>
+<details class="grp" data-k="sections"${o('sections')}><summary>Sections · ${n}</summary><div class="secs">${BS.blocks.map((b,i)=>`<div class="sec${i===bSel?' on':''}" draggable="true" data-bdrag="${i}" data-bid="${b.id}"><button data-bsel="${i}">${esc(bName(b))}</button><span class="sz">${bSizeTag(b,i)}</span><button class="ib" data-bmove="${i}" data-dir="-1" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-bmove="${i}" data-dir="1" aria-label="Move down"${i<n-1?'':' disabled'}>↓</button><button class="ib" data-bdup="${i}" aria-label="Duplicate">⧉</button><button class="ib" data-bdel="${i}" aria-label="Delete">✕</button></div>`).join('')||'<p class="lm-hint">Add a section from the library, or drag one onto the page.</p>'}</div>
+${n>1?'<p class="lm-hint">Drag a row onto another to drop it above or below the line shown.</p>':''}</details>
+<details class="grp" data-k="links"${o('links')}><summary>Links</summary>${bLinkPanel()}</details>
+<details class="grp" data-k="style"${o('style')}><summary>Colors, fonts &amp; background</summary><div class="palettes" style="margin-top:0">${PALETTES.map((P,i)=>`<button class="palchip" data-bpal="${i}">${[1,3,5,7].map(j=>`<i style="background:${P[j]}"></i>`).join('')}${P[0]}</button>`).join('')}</div>
 ${BROLES.map((r,i)=>`<div class="row"><span>${r}</span><input type="color" data-bcol="${i}" value="${BS.pal[i]}" aria-label="${r}"></div>`).join('')}
 <div class="row"><span>Fonts</span><select data-bfont aria-label="Fonts">${BFONTS.map((f,i)=>`<option value="${i}"${i===BS.font?' selected':''}>${f[0]}</option>`).join('')}</select></div>
 <div class="row"><span>Corners</span><input type="range" data-brad min="0" max="32" value="${BS.radius}" aria-label="Corner radius"></div>
 <div class="eyebrow">Page background</div><div class="lm-btns">${bgKits.map(c=>`<button class="btn sm${BS.bg===c.t?' on':''}" data-bbg="${c.t}">${c.t}</button>`).join('')}<button class="btn sm${BS.bg?'':' on'}" data-bbg="none">None</button></div>
-<p class="lm-hint">Uses that kit’s background for the whole page, whether or not it’s one of your sections below.</p>
-<div class="eyebrow">Sections · ${n}</div><div class="secs">${BS.blocks.map((b,i)=>`<div class="sec${i===bSel?' on':''}" draggable="true" data-bdrag="${i}" data-bid="${b.id}"><button data-bsel="${i}">${esc(bName(b))}</button><button class="ib" data-bmove="${i}" data-dir="-1" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-bmove="${i}" data-dir="1" aria-label="Move down"${i<n-1?'':' disabled'}>↓</button><button class="ib" data-bdup="${i}" aria-label="Duplicate">⧉</button><button class="ib" data-bdel="${i}" aria-label="Delete">✕</button></div>`).join('')||'<p class="lm-hint">Add a section from the left.</p>'}</div>
-${n>1?'<p class="lm-hint">Drag a section onto another to drop it there — above or below the line shown.</p>':''}
-${bLinkPanel()}
-<p class="lm-hint">Click any text in the preview to edit it, press Enter when you’re done. Ctrl/⌘-click a link to try it. Your page is saved in this browser.</p>`}
+<p class="lm-hint">Uses that kit’s background for the whole page, whether or not it’s one of your sections.</p></details>
+<p class="lm-hint">Click any text on the page to edit it, press Enter when you’re done. Ctrl/⌘-click a link to try it. Your page is saved in this browser.</p>`}
 let bDragI=-1;
-function bSetupDnD(){const R=$('#bSet');if(!R||R._dnd)return;R._dnd=true;
+function bSetupDnD(){const L=$('#bLib');if(L&&!L._dnd){L._dnd=true;
+  L.addEventListener('dragstart',e=>{const b=e.target.closest('[data-badd]');if(!b)return;bLibDrag=b.dataset.badd;e.dataTransfer.setData('text/plain',bLibDrag);e.dataTransfer.effectAllowed='copy'})}
+ const R=$('#bSet');if(!R||R._dnd)return;R._dnd=true;R.addEventListener('toggle',e=>{const k=e.target.dataset?.k;if(k)bOpen[k]=e.target.open},true);
  R.addEventListener('dragstart',e=>{const row=e.target.closest('.sec');if(!row)return;bDragI=+row.dataset.bdrag;e.dataTransfer.effectAllowed='move';row.classList.add('dragging')});
  R.addEventListener('dragend',()=>{R.querySelectorAll('.sec').forEach(s=>s.classList.remove('dragging','drag-before','drag-after'));bDragI=-1});
  R.addEventListener('dragover',e=>{const row=e.target.closest('.sec');if(!row||bDragI<0||+row.dataset.bdrag===bDragI)return;e.preventDefault();
@@ -1418,22 +1466,103 @@ function bClick(t,d){
  else if('bbg' in d){BS.bg=d.bbg==='none'?null:d.bbg;bChanged();bPanel();toast(BS.bg?`${BS.bg} is now the page background`:'Page background reset to the palette')}
  else if('bstart' in d){if(!armed(t,'Replace page?'))return;BS=bStarter(d.bstart);bSel=-1;bY=0;$('#bTitle').value=BS.title;bChanged();toast(`${BS.title} starter loaded`)}
  else if('bpal' in d){BS.pal=PALETTES[+d.bpal].slice(1);BVARS.forEach((k,i)=>bVar(k,BS.pal[i]));bSave();bPanel();bLibRecolor()}
- else if('bmove' in d){const i=+d.bmove,j=i+(+d.dir);[BS.blocks[i],BS.blocks[j]]=[BS.blocks[j],BS.blocks[i]];bSel=bScrollTo=j;bChanged()}
- else if('bdup' in d){const i=+d.bdup;const c=structuredClone(BS.blocks[i]);c.id=bId();BS.blocks.splice(i+1,0,c);bSel=bScrollTo=i+1;bChanged()}
- else if('bdel' in d){if(!armed(t,'✕?'))return;BS.blocks.splice(+d.bdel,1);bSel=-1;bChanged()}
+ else if('bmove' in d)bMoveBy(+d.bmove,+d.dir)
+ else if('bdup' in d)bDup(+d.bdup)
+ else if('bdel' in d){if(!armed(t,'✕?'))return;bDel(+d.bdel)}
  else if('bsel' in d)bSelect(+d.bsel,true);
- else if('bdev' in d){$('#bWrap').classList.toggle('mob',d.bdev==='mob');document.querySelectorAll('[data-bdev]').forEach(b=>b.classList.toggle('on',b===t))}
+ else if('bdev' in d){const w=$('#bWrap');w.classList.remove('tab','mob');if(d.bdev!=='desk')w.classList.add(d.bdev);document.querySelectorAll('[data-bdev]').forEach(b=>b.classList.toggle('on',b===t))}
+ else if('bpane' in d)$('#pb').classList.toggle('no'+d.bpane)
+ else if('bgrid' in d){bGridOn=!bGridOn;t.classList.toggle('on',bGridOn);bOverlay()}
+ else if('bw' in d)bSetSpan(bSel,+d.bw)
  else if('bexp' in d)d.bexp==='dl'?saveFile((slug(BS.title)||'homepage')+'.html',bExport(),'text/html'):copyText(bExport(),'Page HTML copied',t)}
 document.addEventListener('input',e=>{const t=e.target,ds=t.dataset;if(!t.closest?.('.pb'))return;
  if('bcol' in ds){BS.pal[+ds.bcol]=t.value;bVar(BVARS[+ds.bcol],t.value);bLibRecolor()}
  else if('brad' in ds){BS.radius=+t.value;bVar('--r',t.value+'px')}
+ else if('bl' in ds){const b=BS.blocks[bSel];if(!b)return;b[ds.bl]=ds.bl==='al'?t.value:+t.value;
+  if(ds.bl==='span'&&b.span>=12)b.col=0;if(b.col&&b.col+(+b.span||12)>13){if(ds.bl==='col')b.span=13-b.col;else b.col=13-b.span}
+  bApplyCell(bSel);const v=$('#bSpanV');if(v)v.textContent=(+b.span||12)+'/12';bUI()}
+ else if('bpg' in ds){BS.grid[ds.bpg]=+t.value;bGridVars()}
  else if('bfind' in ds){const q=t.value.trim().toLowerCase();document.querySelectorAll('#bLib .blk').forEach(b=>b.hidden=!!q&&!b.textContent.toLowerCase().includes(q));document.querySelectorAll('#bLib .libgrp').forEach(g=>g.open=!!q);return}
  else if('burl' in ds){const b=BS.blocks[bSel];(b.links=b.links||{})[ds.burl]=t.value.trim()}
  else if(t.id==='bTitle')BS.title=t.value;else return;
  bSave()});
 document.addEventListener('change',e=>{const t=e.target;if('bfont' in t.dataset){BS.font=+t.value;bSave();bRender()}
+ else if('bl' in t.dataset||'bpg' in t.dataset){bSave();bPanel();bUI()}
  else if('blink' in t.dataset){const b=BS.blocks[bSel],v=t.value;b.links=b.links||{};if(v)b.links[t.dataset.blink]=v==='url'?'https://':v;else delete b.links[t.dataset.blink];bSave();bRender();bPanel()}
  else if('burl' in t.dataset)bRender()});
+
+// ---- grid layout: every section is a grid item (span / start column / row span / align); the canvas gets a floating toolbar, edge handles and drag-to-place ----
+const BPRE=[[3,'¼'],[4,'⅓'],[6,'½'],[8,'⅔'],[9,'¾'],[12,'Full']];
+let bGridOn=false,bLibDrag=null,bBusy=false,bMv=null,bMvRaf=0;
+const bPin=i=>i===0&&!!BLOCKS[BS.blocks[0]?.type]?.pin; // a sticky header only works outside the grid, so a pinned first section always spans the page
+function bCellO(b,i){if(bPin(i))return {};const s=Math.min(12,Math.max(1,+b.span||12)),c=Math.min(12,Math.max(0,+b.col||0)),sp=c?Math.min(s,13-c):s,o={};
+ if(c||sp<12)o.gridColumn=`${c?c+' / ':''}span ${sp}`;if(b.rows>1)o.gridRow=`span ${b.rows}`;if(b.al)o.alignSelf=b.al;return o}
+const bCell=(b,i)=>Object.entries(bCellO(b,i)).map(([k,v])=>`${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}:${v}`).join(';');
+const bSizeTag=(b,i)=>{if(bPin(i))return 'pinned';const s=+b.span||12;return s>=12&&!b.col&&!(b.rows>1)?'':(s>=12&&!b.col?'':(BPRE.find(p=>p[0]===s)?.[1]||s+'/12'))+(b.col?'@'+b.col:'')+(b.rows>1?' ↕'+b.rows:'')};
+function bApplyCell(i){const el=$('#bFrame')?.contentDocument?.querySelector(`[data-b="${i}"]`);if(!el)return;const o=bCellO(BS.blocks[i],i);el.style.gridColumn=o.gridColumn||'';el.style.gridRow=o.gridRow||'';el.style.alignSelf=o.alignSelf||''}
+function bGridVars(){const r=$('#bFrame')?.contentDocument?.documentElement;if(!r)return;const g=BS.grid;r.style.setProperty('--gap',g.gap+'px');r.style.setProperty('--pw',g.w?g.w+'px':'none');r.style.setProperty('--pp',g.pad+'px');bUI()}
+function bOverlay(on=bGridOn){const pg=$('#bFrame')?.contentDocument?.querySelector('.pg');if(!pg)return;pg.querySelector(':scope>.gf-ov')?.remove();if(on)pg.insertAdjacentHTML('afterbegin','<div class="gf-ov">'+'<i></i>'.repeat(12)+'</div>')}
+function bSetSpan(i,n){const b=BS.blocks[i];if(!b||bPin(i))return;b.span=n;if(n>=12)b.col=0;else if(b.col&&b.col+n>13)b.col=13-n;bApplyCell(i);bSave();bPanel();bUI()}
+function bMoveBy(i,dir){const j=i+dir;if(j<0||j>=BS.blocks.length)return;[BS.blocks[i],BS.blocks[j]]=[BS.blocks[j],BS.blocks[i]];bSel=bScrollTo=j;bChanged()}
+function bDup(i){const c=structuredClone(BS.blocks[i]);c.id=bId();BS.blocks.splice(i+1,0,c);bSel=bScrollTo=i+1;bChanged()}
+function bDel(i){BS.blocks.splice(i,1);bSel=-1;bChanged()}
+function bNewBlock(type){const nb={id:bId(),type,f:{}},it=libItem(type);if(it?.c==='CSS Kits'&&!BS.bg)BS.bg=it.t;return nb}
+// put a section (new or existing) next to / above / below another one; dropping on a left or right edge makes them share a row
+function bPlace(item,ti,zone){const bl=BS.blocks,tgt=ti>=0?bl[ti]:null,from=bl.indexOf(item);if(from>-1)bl.splice(from,1);
+ if(!tgt){item.span=12;item.col=0;bl.push(item);return bl.length-1}
+ const at=bl.indexOf(tgt);
+ if(zone==='left'||zone==='right'){if(!(+tgt.span)||tgt.span>=12){tgt.span=6;tgt.col=0}item.span=tgt.span;item.col=0;
+  if(tgt.col){const c=zone==='right'?tgt.col+tgt.span:tgt.col-item.span;item.col=c>=1&&c+item.span<=13?c:0}}
+ else{item.span=12;item.col=0}
+ bl.splice(zone==='left'||zone==='top'?at:at+1,0,item);return bl.indexOf(item)}
+function bGeo(d){const pg=d.querySelector('.pg');if(!pg)return null;const cs=d.defaultView.getComputedStyle(pg),r=pg.getBoundingClientRect(),gap=parseFloat(cs.columnGap)||0,pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,w=r.width-pl-pr,cw=(w-11*gap)/12;return {left:r.left+pl,gap,st:cw+gap}}
+function bZoneAt(d,x,y,skip){const els=[...d.querySelectorAll('[data-b]')];let t=null,lb=null;
+ for(const el of els){const r=el.getBoundingClientRect();if(+el.dataset.b!==skip){if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){t=el;break}}lb=Math.max(lb??-1e9,r.bottom)}
+ if(!t){const pg=d.querySelector('.pg');if(!pg)return null;const pr=pg.getBoundingClientRect(),last=els.length?Math.max(...els.map(e=>e.getBoundingClientRect().bottom)):pr.top;
+  return (!els.length||y>last)?{el:null,ti:-1,zone:'end',r:{left:pr.left,right:pr.right,width:pr.width,top:last,bottom:last,height:0}}:null}
+ const r=t.getBoundingClientRect(),fx=(x-r.left)/r.width,fy=(y-r.top)/r.height;return {el:t,ti:+t.dataset.b,r,zone:fx<.2?'left':fx>.8?'right':fy<.5?'top':'bottom'}}
+function bFixZone(z){if(z&&z.ti>=0&&bPin(z.ti))z.zone='bottom';return z} // nothing goes above or beside a pinned header
+function bInd(d,z){let ind=d.querySelector('.gf-ind');d.querySelectorAll('.gf-over').forEach(x=>x.classList.remove('gf-over'));if(!z){ind?.remove();return}
+ if(!ind){ind=d.createElement('div');ind.className='gf-ind';d.body.append(ind)}z.el?.classList.add('gf-over');
+ const w=d.defaultView,r=z.r,T=4,o=z.zone==='left'?[r.left-T/2,r.top,T,r.height]:z.zone==='right'?[r.right-T/2,r.top,T,r.height]:z.zone==='top'?[r.left,r.top-T/2,r.width,T]:[r.left,r.bottom-T/2,r.width,T];
+ Object.assign(ind.style,{left:o[0]+w.scrollX+'px',top:o[1]+w.scrollY+'px',width:o[2]+'px',height:o[3]+'px'})}
+// the selected section's floating toolbar and resize handles; built once per selection, only repositioned while scrolling or dragging
+function bUI(){const fr=$('#bFrame'),d=fr?.contentDocument,w=fr?.contentWindow;if(!d||!d.body)return;
+ let ui=d.getElementById('gf-ui');if(!ui){ui=d.createElement('div');ui.id='gf-ui';d.body.append(ui)}
+ const b=BS.blocks[bSel],el=b&&d.querySelector(`[data-b="${bSel}"]`);if(!el){ui.innerHTML='';ui.dataset.k='';return}
+ const pin=bPin(bSel),key=[bSel,b.span,b.col,b.rows,pin,bName(b)].join('|');
+ if(ui.dataset.k!==key&&!bBusy){ui.dataset.k=key;ui.innerHTML=`<div class="gf-tb"><span class="gf-grip" data-a="grip" title="Drag to move">⠿⠿</span><span class="gf-nm">${esc(bName(b))}</span>${pin?'':`<i class="gf-sep"></i>${BPRE.map(([n,l])=>`<button data-a="w" data-n="${n}" class="${(+b.span||12)===n?'on':''}" title="${n} of 12 columns">${l}</button>`).join('')}`}<i class="gf-sep"></i><button data-a="up" title="Move up">↑</button><button data-a="down" title="Move down">↓</button><button data-a="dup" title="Duplicate">⧉</button><button data-a="del" title="Delete">✕</button></div>${pin?'':'<i class="gf-h" data-a="hl" title="Drag to resize from the left"></i><i class="gf-h" data-a="hr" title="Drag to resize"></i>'}`}
+ const r=el.getBoundingClientRect(),sx=w.scrollX,sy=w.scrollY,vw=d.documentElement.clientWidth,vh=w.innerHeight,top=r.top+sy,left=r.left+sx,tb=ui.querySelector('.gf-tb');
+ if(tb){const tw=tb.offsetWidth,th=tb.offsetHeight;let ty=top-th-8;if(ty<sy+6)ty=Math.min(Math.max(top+8,sy+6),top+r.height-th-8);
+  tb.style.top=ty+'px';tb.style.left=Math.max(sx+6,Math.min(left+8,sx+vw-tw-6))+'px'}
+ const hl=ui.querySelector('[data-a=hl]'),hr=ui.querySelector('[data-a=hr]');
+ if(hl){const mid=Math.min(Math.max(sy+vh/2,top+34),top+r.height-34);hl.style.top=hr.style.top=(mid-24)+'px';hl.style.left=(left+4)+'px';hr.style.left=(left+r.width-18)+'px'}}
+function bMoveShow(){const m=bMv,z=bFixZone(bZoneAt(m.d,m.x,m.y,m.i));m.z=z;bInd(m.d,z)}
+function bMoveLoop(){if(!bMv){bMvRaf=0;return}const {d,y}=bMv,w=d.defaultView,vh=w.innerHeight;let dy=0;if(y<70)dy=-Math.ceil((70-y)/4);else if(y>vh-70)dy=Math.ceil((y-(vh-70))/4);if(dy){w.scrollBy(0,dy);bMoveShow()}bMvRaf=requestAnimationFrame(bMoveLoop)}
+function bMoveEnd(){const m=bMv;bMv=null;if(!m)return null;m.d.body.classList.remove('gf-moving');m.d.querySelectorAll('.gf-dragging').forEach(x=>x.classList.remove('gf-dragging'));bInd(m.d,null);return m}
+function bWireUI(fr,d){const w=fr.contentWindow;if(bGridOn)bOverlay(true);
+ w.addEventListener('scroll',()=>bUI(),{passive:true});w.addEventListener('resize',()=>bUI());if(w.ResizeObserver)new w.ResizeObserver(()=>bUI()).observe(d.body);
+ d.addEventListener('click',e=>{const t=e.target.closest?.('#gf-ui button[data-a]');if(!t)return;const a=t.dataset.a,i=bSel;
+  if(a==='w')bSetSpan(i,+t.dataset.n);else if(a==='up'||a==='down')bMoveBy(i,a==='up'?-1:1);else if(a==='dup')bDup(i);else if(a==='del'){if(!armed(t,'Delete?'))return;bDel(i)}});
+ d.addEventListener('pointerdown',e=>{const t=e.target.closest?.('#gf-ui [data-a]');if(!t||e.button)return;const a=t.dataset.a;if(a!=='hl'&&a!=='hr'&&a!=='grip')return;
+  const i=bSel,el=d.querySelector(`[data-b="${i}"]`),g=bGeo(d);if(!el||!g)return;e.preventDefault();t.setPointerCapture(e.pointerId);bBusy=true;
+  const r=el.getBoundingClientRect(),c0=Math.min(12,Math.max(1,Math.round((r.left-g.left)/g.st)+1)),end=Math.min(12,c0+Math.max(1,Math.round((r.width+g.gap)/g.st))-1),nm=d.querySelector('.gf-nm'),wasOv=!!d.querySelector('.gf-ov');
+  if(!wasOv)bOverlay(true);
+  const mv=ev=>{if(a==='grip'){if(!bMv){bMv={d,i};d.body.classList.add('gf-moving');el.classList.add('gf-dragging')}bMv.x=ev.clientX;bMv.y=ev.clientY;bMoveShow();if(!bMvRaf)bMvRaf=requestAnimationFrame(bMoveLoop);return}
+   const b=BS.blocks[i];
+   if(a==='hr'){const n=Math.max(1,Math.min(Math.round((ev.clientX-r.left+g.gap)/g.st),13-c0));b.span=n;if(b.col)b.col=Math.min(b.col,13-n)}
+   else{const c=Math.max(1,Math.min(Math.round((ev.clientX-g.left)/g.st)+1,end));b.col=c;b.span=end-c+1}
+   bApplyCell(i);bUI();if(nm)nm.textContent=`${b.span} / 12 columns`};
+  const up=ev=>{t.removeEventListener('pointermove',mv);t.removeEventListener('pointerup',up);t.removeEventListener('pointercancel',up);try{t.releasePointerCapture(ev.pointerId)}catch(_){}bBusy=false;
+   if(a==='grip'){const m=bMoveEnd();if(!bGridOn)bOverlay(false);if(m?.z){const n=bPlace(BS.blocks[i],m.z.ti,m.z.zone);bSel=bScrollTo=n;bChanged()}else bUI()}
+   else{if(!bGridOn)bOverlay(false);if(nm)nm.textContent=bName(BS.blocks[i]);bSave();bPanel();bUI()}};
+  t.addEventListener('pointermove',mv);t.addEventListener('pointerup',up);t.addEventListener('pointercancel',up)});
+ // dragging a library item onto the page
+ d.addEventListener('dragover',e=>{if(!bLibDrag)return;e.preventDefault();e.dataTransfer.dropEffect='copy';bInd(d,bFixZone(bZoneAt(d,e.clientX,e.clientY,-1)))});
+ d.addEventListener('dragleave',e=>{if(!e.relatedTarget)bInd(d,null)});
+ d.addEventListener('drop',e=>{if(!bLibDrag)return;e.preventDefault();const z=bFixZone(bZoneAt(d,e.clientX,e.clientY,-1)),type=bLibDrag;bLibDrag=null;bInd(d,null);
+  const nb=bNewBlock(type),n=bPlace(nb,z?z.ti:-1,z?z.zone:'end');bSel=bScrollTo=n;bChanged();toast(`${bName(nb)} added`)})}
+document.addEventListener('dragend',()=>{bLibDrag=null;const d=$('#bFrame')?.contentDocument;if(d)bInd(d,null)});
 
 // ---------- logo maker: shapes live in a 512×512 box; everything is plain SVG ----------
 const LG_TOOLS=[['select','↖','Select & move'],['pen','✎','Pen (click points)'],['rect','▢','Rectangle'],['ellipse','◯','Ellipse'],['triangle','△','Triangle'],['poly','⬡','Polygon'],['star','☆','Star'],['text','T','Text']];
@@ -1533,10 +1662,10 @@ const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
 function paintTheme(){const d=isDark(),b=$('#themeBtn');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');b.innerHTML=d?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>'}
 mq.addEventListener('change',paintTheme);
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-bauto],[data-bbg],[data-badd],[data-bstart],[data-bpal],[data-bmove],[data-bdup],[data-bdel],[data-bsel],[data-bdev],[data-bexp],[data-palette],[data-creset],[data-setpro],[data-checkout],[data-portal],[data-auth],[data-logout],[data-del],[data-tool],[data-layer],[data-lg],[data-cat],[data-copy],[data-open],[data-fav],[data-dl],[data-hex],[data-toast],[data-step],[data-close],[data-ccat],[data-ccopy],[data-cdl],[data-comp],#themeBtn');if(!t)return;const d=t.dataset;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bauto],[data-bbg],[data-badd],[data-bpane],[data-bgrid],[data-bw],[data-bstart],[data-bpal],[data-bmove],[data-bdup],[data-bdel],[data-bsel],[data-bdev],[data-bexp],[data-palette],[data-creset],[data-setpro],[data-checkout],[data-portal],[data-auth],[data-logout],[data-del],[data-tool],[data-layer],[data-lg],[data-cat],[data-copy],[data-open],[data-fav],[data-dl],[data-hex],[data-toast],[data-step],[data-close],[data-ccat],[data-ccopy],[data-cdl],[data-comp],#themeBtn');if(!t)return;const d=t.dataset;
 if(t.id==='themeBtn'){root.dataset.theme=isDark()?'light':'dark';store.set('gf-theme',root.dataset.theme);paintTheme()}
 else if('cat' in d){cat=d.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b===t));paintGrid()}
-else if(['bauto','bbg','badd','bstart','bpal','bmove','bdup','bdel','bsel','bdev','bexp'].some(k=>k in d))bClick(t,d);
+else if(['bauto','bbg','badd','bpane','bgrid','bw','bstart','bpal','bmove','bdup','bdel','bsel','bdev','bexp'].some(k=>k in d))bClick(t,d);
 else if('palette' in d)applyPalette(+d.palette);
 else if('creset' in d){delete (cur.html?EDC:EDP)[cur.t];refreshCard();(cur.html?openComp:open)(cur);toast('Colours reset')}
 else if('copy' in d)copyText(exportHTML(pv(byT(d.copy))),`${d.copy} copied as HTML`,t);

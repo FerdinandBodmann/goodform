@@ -74,7 +74,7 @@ dialog{overflow:auto}.cframe.live{aspect-ratio:870/330;border-radius:0;border:0}
 .pro-pill{font:9px 'DM Mono',monospace;background:var(--dot);color:#22231f;padding:3px 6px;border-radius:20px}
 dialog.narrow{width:min(420px,94vw)}.auth{padding:26px;display:flex;flex-direction:column;gap:12px}.auth h2{font:400 34px/1 var(--serif);margin:8px 0 4px}.auth .tabs{display:flex;gap:4px}
 .auth input{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:14px}.err{color:#d6456a;font-size:12px;min-height:16px;margin:0}
-.btn.sm{padding:7px 11px;font-size:11px}.btn:disabled{opacity:.5;cursor:wait}
+.btn.sm{padding:7px 11px;font-size:11px}.btn:disabled{opacity:.5;cursor:wait}.btn.sm.on{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
 .upform{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:18px;border:1px dashed var(--chipline);border-radius:10px;margin-bottom:28px;font-size:13px;color:var(--soft)}.upform input[type=text]{flex:1;min-width:160px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
 .ufile{aspect-ratio:435/230;border-radius:7px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;overflow:hidden}.palettes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.palchip{display:flex;align-items:center;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:30px;background:var(--card);font-size:11px;white-space:nowrap}.palchip:hover{border-color:var(--muted)}
 .palchip i{width:16px;height:16px;border-radius:50%;border:2px solid var(--card);margin-right:-6px}.palchip i:nth-of-type(4){margin-right:6px}
@@ -89,6 +89,7 @@ dialog.narrow{width:min(420px,94vw)}.auth{padding:26px;display:flex;flex-directi
 .pb-frame iframe{width:100%;height:calc(100vh - 170px);min-height:520px;border:0;border-radius:6px;background:#fff;box-shadow:0 2px 14px #0002;transition:width .25s}.pb-frame.mob iframe{width:390px}
 .secs{display:flex;flex-direction:column;gap:2px}.sec{display:flex;align-items:center;gap:1px;padding:2px 2px 2px 8px;border-radius:7px}.sec.on{background:var(--chip)}
 .sec>button:first-child{flex:1;text-align:left;border:0;background:none;padding:6px 0;font-size:12px}.sec .ib{width:24px;height:24px;border:0;background:none;border-radius:5px;font-size:12px;color:var(--soft);padding:0}.sec .ib:hover{background:var(--line);color:var(--ink)}.sec .ib:disabled{opacity:.3;cursor:default}.sec .ib.on{background:var(--btn);color:var(--btnt)}
+.sec{cursor:grab}.sec.dragging{opacity:.4}.sec.drag-before{box-shadow:inset 0 2px 0 var(--btn)}.sec.drag-after{box-shadow:inset 0 -2px 0 var(--btn)}
 @media(max-width:1100px){.pb{grid-template-columns:1fr}.pb .lm-panel{position:static;max-height:none}}
 .pal-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin:8px 0}
 .cpick{display:flex;align-items:center;gap:8px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0}
@@ -1303,6 +1304,7 @@ const bId=()=>Math.random().toString(36).slice(2,9); // stable section id, so li
 const bStarter=k=>{const s=STARTERS[k];return {title:s.name,pal:PALETTES[s.pal].slice(1),font:s.font,radius:s.radius,blocks:s.blocks.map(t=>({id:bId(),type:t,f:{...(s.f?.[t]||{})}}))}};
 let BS=store.get('gf-builder',null);
 if(!BS||!Array.isArray(BS.blocks)||!Array.isArray(BS.pal))BS=bStarter('saas');
+if(BS.bg===undefined){const old=BS.blocks.find(b=>b.pagebg);BS.bg=old?byC(old.type.slice(old.type.indexOf(':')+1))?.t||null:null}
 // library sections: any component ("comp:<title>") or Explore preset ("preset:<title>") dropped into the page
 const libSplit=type=>{const i=type.indexOf(':');return [type.slice(0,i),type.slice(i+1)]};
 const libItem=type=>{const [k,t]=libSplit(type);return k==='comp'?byC(t):k==='preset'?byT(t):null};
@@ -1321,8 +1323,8 @@ function bLib(b,edit){const [k]=libSplit(b.type),x=libItem(b.type);if(!x)return 
  // no section backdrop: the demo background isn't part of the component, so it sits straight on the page (use ◐ to make a component's backdrop the page background)
  return {key:b.type,html:`<section class="${cls}">${withTexts(recolor(x.html,map),b.t,edit)}</section>`,
   css:`.${cls}{position:relative;padding:56px 24px;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;${x.body||''}}\n${scopeCSS(recolor(x.css,map),'.'+cls)}`}}
-// a section marked pagebg lends its (palette-recoloured) background to the whole page; other component sections go transparent so it reads as one surface
-function bPageBg(){const b=BS.blocks.find(b=>b.pagebg&&libSplit(b.type)[0]==='comp'),x=b&&libItem(b.type);if(!x)return '';
+// BS.bg names a CSS Kit (by title) whose (palette-recoloured) background covers the whole page, independent of whether that kit is also placed as a section
+function bPageBg(){const x=BS.bg&&byC(BS.bg);if(!x)return '';
  const map=mapToPalette(colorUses(x),['',...BS.pal]),bg=recolor(x.bg,map),fx=x.pageFx?recolor(x.pageFx,map):'';
  const cols=[...bg.matchAll(COLOR_RE)],last=cols[cols.length-1],lum=h=>{const [r,g,b]=rgbOf(h);return (.299*r+.587*g+.114*b)/255};
  const base=last?lum(colorKey(last[0],last[1],last[2],last[3])):1,dark=base<.5;
@@ -1377,32 +1379,47 @@ const libList=(items,kind)=>[...new Set(items.map(x=>x.c))].map(c=>`<p class="lm
 function bLibPanel(){const L=$('#bLib'),cats=[...new Set(Object.values(BLOCKS).map(b=>b.cat))];
  L.innerHTML=`<div class="eyebrow">Start from</div><div class="lm-btns">${Object.entries(STARTERS).map(([k,s])=>`<button class="btn sm" data-bstart="${k}">${s.name}</button>`).join('')}</div><input class="bfind" data-bfind placeholder="Search all sections…" aria-label="Search sections">${cats.map(c=>`<div class="eyebrow" style="margin-top:6px">${c}</div>${Object.entries(BLOCKS).filter(([,b])=>b.cat===c).map(([k,b])=>`<button class="blk" data-badd="${k}">+ ${b.name}</button>`).join('')}`).join('')}
 <details class="libgrp"><summary>Components · ${COMPS.length}</summary>${libList(COMPS,'comp')}</details><details class="libgrp"><summary>Presets from Explore · ${DATA.length}</summary>${libList(DATA,'preset')}</details>`}
-function bPanel(){const R=$('#bSet');if(!R)return;const n=BS.blocks.length;
+function bPanel(){const R=$('#bSet');if(!R)return;const n=BS.blocks.length,bgKits=COMPS.filter(c=>c.pageFx);
  R.innerHTML=`<div class="eyebrow">Palette</div><div class="palettes" style="margin-top:0">${PALETTES.map((P,i)=>`<button class="palchip" data-bpal="${i}">${[1,3,5,7].map(j=>`<i style="background:${P[j]}"></i>`).join('')}${P[0]}</button>`).join('')}</div>
 ${BROLES.map((r,i)=>`<div class="row"><span>${r}</span><input type="color" data-bcol="${i}" value="${BS.pal[i]}" aria-label="${r}"></div>`).join('')}
 <div class="row"><span>Fonts</span><select data-bfont aria-label="Fonts">${BFONTS.map((f,i)=>`<option value="${i}"${i===BS.font?' selected':''}>${f[0]}</option>`).join('')}</select></div>
 <div class="row"><span>Corners</span><input type="range" data-brad min="0" max="32" value="${BS.radius}" aria-label="Corner radius"></div>
-<div class="eyebrow">Sections · ${n}</div><div class="secs">${BS.blocks.map((b,i)=>`<div class="sec${i===bSel?' on':''}"><button data-bsel="${i}">${esc(bName(b))}</button><button class="ib" data-bmove="${i}" data-dir="-1" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-bmove="${i}" data-dir="1" aria-label="Move down"${i<n-1?'':' disabled'}>↓</button>${libSplit(b.type)[0]==='comp'?`<button class="ib${b.pagebg?' on':''}" data-bbg="${i}" aria-label="Use as page background" title="${b.pagebg?'This sets the page background (click to turn off)':'Use this section’s background for the whole page'}">◐</button>`:''}<button class="ib" data-bdup="${i}" aria-label="Duplicate">⧉</button><button class="ib" data-bdel="${i}" aria-label="Delete">✕</button></div>`).join('')||'<p class="lm-hint">Add a section from the left.</p>'}</div>
+<div class="eyebrow">Page background</div><div class="lm-btns">${bgKits.map(c=>`<button class="btn sm${BS.bg===c.t?' on':''}" data-bbg="${c.t}">${c.t}</button>`).join('')}<button class="btn sm${BS.bg?'':' on'}" data-bbg="none">None</button></div>
+<p class="lm-hint">Uses that kit’s background for the whole page, whether or not it’s one of your sections below.</p>
+<div class="eyebrow">Sections · ${n}</div><div class="secs">${BS.blocks.map((b,i)=>`<div class="sec${i===bSel?' on':''}" draggable="true" data-bdrag="${i}" data-bid="${b.id}"><button data-bsel="${i}">${esc(bName(b))}</button><button class="ib" data-bmove="${i}" data-dir="-1" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-bmove="${i}" data-dir="1" aria-label="Move down"${i<n-1?'':' disabled'}>↓</button><button class="ib" data-bdup="${i}" aria-label="Duplicate">⧉</button><button class="ib" data-bdel="${i}" aria-label="Delete">✕</button></div>`).join('')||'<p class="lm-hint">Add a section from the left.</p>'}</div>
+${n>1?'<p class="lm-hint">Drag a section onto another to drop it there — above or below the line shown.</p>':''}
 ${bLinkPanel()}
 <p class="lm-hint">Click any text in the preview to edit it, press Enter when you’re done. Ctrl/⌘-click a link to try it. Your page is saved in this browser.</p>`}
+let bDragI=-1;
+function bSetupDnD(){const R=$('#bSet');if(!R||R._dnd)return;R._dnd=true;
+ R.addEventListener('dragstart',e=>{const row=e.target.closest('.sec');if(!row)return;bDragI=+row.dataset.bdrag;e.dataTransfer.effectAllowed='move';row.classList.add('dragging')});
+ R.addEventListener('dragend',()=>{R.querySelectorAll('.sec').forEach(s=>s.classList.remove('dragging','drag-before','drag-after'));bDragI=-1});
+ R.addEventListener('dragover',e=>{const row=e.target.closest('.sec');if(!row||bDragI<0||+row.dataset.bdrag===bDragI)return;e.preventDefault();
+  const before=(e.clientY-row.getBoundingClientRect().top)<row.offsetHeight/2;
+  R.querySelectorAll('.sec').forEach(s=>s.classList.toggle('drag-before',s===row&&before)||s.classList.toggle('drag-after',s===row&&!before))});
+ R.addEventListener('drop',e=>{const row=e.target.closest('.sec');if(!row||bDragI<0)return;e.preventDefault();
+  const targetId=row.dataset.bid,before=(e.clientY-row.getBoundingClientRect().top)<row.offsetHeight/2;
+  if(BS.blocks[bDragI].id===targetId)return;
+  const item=BS.blocks.splice(bDragI,1)[0];let ti=BS.blocks.findIndex(b=>b.id===targetId);if(!before)ti++;
+  BS.blocks.splice(ti,0,item);bSel=bScrollTo=BS.blocks.indexOf(item);bChanged()})}
 // Pro gate: the builder only renders for Pro accounts. shortcut: it's a client-side check (the builder code ships in index.html); serve it from the server per account if it must be truly protected.
 const bLocked=()=>me&&me.pro?'':hero('Page builder · Pro','Build a homepage in minutes.','The page builder is part of Good Form Pro: starters, every component and preset as a section, one-click palettes and clean HTML export.')+`<div class="page-empty"><div class="dlg-actions">${!server?`<span class="lm-hint">${NEED_SERVER}</span>`:!me?'<button class="btn primary" data-auth="login">Sign in</button><button class="btn" data-auth="signup">Create account</button>':'<a class="btn primary" href="#/pro">Get Pro to unlock</a>'}</div></div>`;
-function initBuilder(){const fr=$('#bFrame');if(!fr)return;fr.addEventListener('load',bWire);bRender();bLibPanel();bPanel()}
+function initBuilder(){const fr=$('#bFrame');if(!fr)return;fr.addEventListener('load',bWire);bRender();bLibPanel();bPanel();bSetupDnD()}
 // two-step confirm for destructive buttons: first click arms, second click acts
 function armed(t,label){if(t.dataset.armed)return true;const o=t.textContent;t.dataset.armed=1;t.textContent=label;setTimeout(()=>{if(t.isConnected){delete t.dataset.armed;t.textContent=o}},2500);return false}
 function bClick(t,d){
- if('badd' in d){const at=bSel>=0?bSel+1:BS.blocks.length,nb={id:bId(),type:d.badd,f:{}},kit=libItem(d.badd)?.c==='CSS Kits';
-  if(kit){BS.blocks.forEach(b=>delete b.pagebg);nb.pagebg=true}
-  BS.blocks.splice(at,0,nb);bSel=bScrollTo=at;bChanged();toast(`${bName(nb)} added${kit?' · now the page background':''}`)}
+ if('badd' in d){const at=bSel>=0?bSel+1:BS.blocks.length,nb={id:bId(),type:d.badd,f:{}},kitItem=libItem(d.badd),kit=kitItem?.c==='CSS Kits';
+  if(kit&&!BS.bg)BS.bg=kitItem.t;
+  BS.blocks.splice(at,0,nb);bSel=bScrollTo=at;bChanged();toast(`${bName(nb)} added${kit&&BS.bg===kitItem.t?' · now the page background':''}`)}
  else if('bauto' in d){const b=BS.blocks[bSel];if(!b)return;const words=s=>s.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);let n=0;b.links=b.links||{};
   for(const l of bLinkList(bSel)){const lw=words(l.text),hit=BS.blocks.find((x,j)=>j!==bSel&&words(bName(x)).some(w=>lw.includes(w)));
    if(hit){b.links[l.i]='@'+hit.id;n++}else if(l.i===0&&/nav|footer/.test(b.type)){b.links[0]='#top';n++}} // logo → top of page
   bSave();bRender();bPanel();toast(n?`Linked ${n} item${n>1?'s':''}`:'No matching sections found')}
- else if('bbg' in d){const b=BS.blocks[+d.bbg],on=!b.pagebg;BS.blocks.forEach(x=>delete x.pagebg);if(on)b.pagebg=true;bChanged();toast(on?'Page background updated':'Page background reset to the palette')}
+ else if('bbg' in d){BS.bg=d.bbg==='none'?null:d.bbg;bChanged();bPanel();toast(BS.bg?`${BS.bg} is now the page background`:'Page background reset to the palette')}
  else if('bstart' in d){if(!armed(t,'Replace page?'))return;BS=bStarter(d.bstart);bSel=-1;bY=0;$('#bTitle').value=BS.title;bChanged();toast(`${BS.title} starter loaded`)}
  else if('bpal' in d){BS.pal=PALETTES[+d.bpal].slice(1);BVARS.forEach((k,i)=>bVar(k,BS.pal[i]));bSave();bPanel();bLibRecolor()}
  else if('bmove' in d){const i=+d.bmove,j=i+(+d.dir);[BS.blocks[i],BS.blocks[j]]=[BS.blocks[j],BS.blocks[i]];bSel=bScrollTo=j;bChanged()}
- else if('bdup' in d){const i=+d.bdup;const c=structuredClone(BS.blocks[i]);delete c.pagebg;c.id=bId();BS.blocks.splice(i+1,0,c);bSel=bScrollTo=i+1;bChanged()}
+ else if('bdup' in d){const i=+d.bdup;const c=structuredClone(BS.blocks[i]);c.id=bId();BS.blocks.splice(i+1,0,c);bSel=bScrollTo=i+1;bChanged()}
  else if('bdel' in d){if(!armed(t,'✕?'))return;BS.blocks.splice(+d.bdel,1);bSel=-1;bChanged()}
  else if('bsel' in d)bSelect(+d.bsel,true);
  else if('bdev' in d){$('#bWrap').classList.toggle('mob',d.bdev==='mob');document.querySelectorAll('[data-bdev]').forEach(b=>b.classList.toggle('on',b===t))}

@@ -6,7 +6,17 @@
    "name": "Ferdinand Bodmann",
    "pw": "6f3dfb63943b8cc9ae9e18c2a79f8575:a61ec662154a99320d3fbd4dbad50a26b220b14fe66450e43e860b72cb13fe7c90e6aa4d9751a09da3533f9364f0e61919787af7e80b7535ddf6b6ba465eb2dd",
    "pro": true,
-   "created": 1794469546997
+   "created": 1794469546997,
+   "testSlug": "ferdinand-bodmann"
+  },
+  {
+   "id": "c7ec0baa1f3f573bffe72976",
+   "email": "bodmannferdinand@gmail.com",
+   "name": "Ferdinand Bodmann",
+   "pw": "924fa00d89981f333d3ea3092d12e287:045ca04f0011e15bc0eb0bfecaa3336f2dba45c5dd4b086bcab869a06040cfad3c4e395e03aa50e3ab0842152d206a177baf11646dee8990ff7f1ee8490d5392",
+   "pro": true,
+   "created": 1796217339055,
+   "testSlug": "ferdinand-bodmann-2"
   }
  ],
  "sessions": {
@@ -14,9 +24,13 @@
    "uid": "571c59c0130f08a8fc1d40ba",
    "exp": 1797061546997
   },
-  "483059116878b7ff89b9aa5e3ecf5c594efacafc1ea9d065d51d0bb72a3a2292": {
+  "b2f3592a8c0019b8b1e351fa0ca29817d80687385aa7d6e00bb673650ea31d3b": {
+   "uid": "c7ec0baa1f3f573bffe72976",
+   "exp": 1798809339055
+  },
+  "e7485e5f26f283e091c6a4fd63a4d10ef069c31e6abd4f79680db782bc3a86c0": {
    "uid": "571c59c0130f08a8fc1d40ba",
-   "exp": 1798804255919
+   "exp": 1798810247732
   }
  },
  "uploads": []

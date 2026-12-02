@@ -8,13 +8,14 @@
 // (from the webhook endpoint you point at POST /api/billing/webhook). Without them, checkout/webhook just error clearly.
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 
-const ROOT = __dirname, DATA = path.join(ROOT, 'data'), UPLOADS = path.join(DATA, 'uploads'), DB_FILE = path.join(DATA, 'db.json');
-const PORT = +process.env.PORT || 3000, MAX_FILE = 5 * 1024 * 1024, MAX_PER_USER = 100, SESSION_DAYS = 30;
+const ROOT = __dirname, DATA = path.join(ROOT, 'data'), UPLOADS = path.join(DATA, 'uploads'), TESTSITES = path.join(DATA, 'testsites'), DB_FILE = path.join(DATA, 'db.json');
+const PORT = +process.env.PORT || 3000, MAX_FILE = 5 * 1024 * 1024, MAX_PER_USER = 100, SESSION_DAYS = 30, MAX_TEST_PAGE = 2 * 1024 * 1024, TEST_TTL = 24 * 60 * 60 * 1000;
 // The only account that can open the admin panel. Admin rights come from this email, not from Pro, so revoking your own Pro can't lock you out.
-const ADMIN_EMAIL = 'ferdinandbodmann@gmail.com';
+const ADMIN_EMAIL = 'bodmannferdinand@gmail.com';
 const STRIPE_SECRET = process.env.STRIPE_SECRET_KEY, STRIPE_PRICE = process.env.STRIPE_PRICE_ID, STRIPE_WH_SECRET = process.env.STRIPE_WEBHOOK_SECRET;
 const PUBLIC_URL = process.env.PUBLIC_URL; // e.g. https://goodform.example — used for Stripe redirect URLs when there's no Origin header to go by
 fs.mkdirSync(UPLOADS, { recursive: true });
+fs.mkdirSync(TESTSITES, { recursive: true });
 
 // shortcut: the whole database is one JSON file rewritten on every change; fine for hundreds of users, move to SQLite/Postgres before real traffic.
 function load() {
@@ -53,7 +54,29 @@ const checkPw = (pw, stored) => { const [salt, h] = stored.split(':'); return cr
 const DUMMY_HASH = hashPw(crypto.randomBytes(8).toString('hex'));
 const pub = u => ({ id: u.id, name: u.name, email: u.email, pro: !!u.pro });
 const isAdmin = u => !!u && String(u.email).trim().toLowerCase() === ADMIN_EMAIL;
-const self = u => ({ ...pub(u), admin: isAdmin(u) }); // what the signed-in user learns about themselves
+// a test site lives at /<slug>/testsite; the slug is claimed on first publish and kept stable if the user renames
+const RESERVED_SLUGS = new Set(['api', 'uploads']);
+const testSlugFor = u => {
+  if (u.testSlug) return u.testSlug;
+  const base = String(u.name || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 40).replace(/-+$/, '') || 'user';
+  const taken = new Set([...RESERVED_SLUGS, ...db.users.filter(x => x !== u && x.testSlug).map(x => x.testSlug)]);
+  let s = base, n = 2;
+  while (taken.has(s)) s = `${base}-${n++}`;
+  u.testSlug = s; save();
+  return s;
+};
+const testFile = u => path.join(TESTSITES, `${u.id}.html`);
+function testInfo(u) {
+  if (!u || !u.testSlug) return null;
+  try {
+    const f = testFile(u), st = fs.statSync(f);
+    if (!st.isFile()) return null;
+    const expires = st.mtimeMs + TEST_TTL;
+    if (Date.now() > expires) { fs.rmSync(f, { force: true }); return null; }
+    return { path: `/${u.testSlug}/testsite`, updated: st.mtimeMs, expires };
+  } catch { return null; }
+}
+const self = u => ({ ...pub(u), admin: isAdmin(u), testSite: testInfo(u) }); // what the signed-in user learns about themselves
 const requireAdmin = u => { if (!u) throw fail(401, 'Please sign in.'); if (!isAdmin(u)) throw fail(403, 'Admins only.'); };
 const fail = (status, msg) => Object.assign(new Error(msg), { status });
 const strip = ({ uid, ...rest }) => rest; // never send owner ids to the browser
@@ -150,6 +173,16 @@ async function handle(req, res) {
     res.writeHead(200, { 'Content-Type': TYPES[match[2]].mime, 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox", 'Cache-Control': 'public, max-age=86400' });
     return fs.createReadStream(f).pipe(res);
   }
+  // temporary test host: the builder can publish its current page at /<user>/testsite
+  if (m === 'GET' && !p.startsWith('/api/') && !p.startsWith('/uploads/') && (match = p.match(/^\/([a-z0-9-]+)\/testsite\/?$/))) {
+    const owner = db.users.find(u => u.testSlug === match[1]);
+    if (!owner) throw fail(404, 'Not found.');
+    const info = testInfo(owner);
+    if (!info) throw fail(404, 'This test site has expired or hasn’t been published yet.');
+    const html = fs.readFileSync(testFile(owner));
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'Cache-Control': 'no-store', 'Content-Security-Policy': 'sandbox' }); // sandbox blocks any scripts in the page from touching the app
+    return res.end(html);
+  }
   if (!p.startsWith('/api/')) throw fail(404, 'Not found.');
   // JSON-only writes: a form on another site can't send this content type without a CORS preflight, which is never approved
   if (m !== 'GET' && !(req.headers['content-type'] || '').startsWith('application/json')) throw fail(415, 'Send JSON.');
@@ -237,6 +270,28 @@ async function handle(req, res) {
     const t = cookies(req).gf_session;
     if (t && db.sessions[sha(t)]) { delete db.sessions[sha(t)]; save(); }
     return send(res, 200, { ok: true }, { 'Set-Cookie': 'gf_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' });
+  }
+
+  // ---- temporary test host for the page builder ----
+  if (m === 'GET' && p === '/api/testsite') {
+    if (!user) throw fail(401, 'Please sign in.');
+    return send(res, 200, { testSite: testInfo(user) });
+  }
+  if (m === 'POST' && p === '/api/testsite') {
+    if (!user) throw fail(401, 'Please sign in.');
+    if (!user.pro) throw fail(403, 'Test mode is a Pro feature.');
+    const b = await readJSON(req, MAX_TEST_PAGE * 2 + 1e4);
+    const html = String(b.html || '');
+    if (!html.trim()) throw fail(400, 'Nothing to publish.');
+    if (Buffer.byteLength(html) > MAX_TEST_PAGE) throw fail(413, 'That page is too large (max 2 MB).');
+    const slug = testSlugFor(user), f = testFile(user);
+    fs.writeFileSync(f + '.tmp', html); fs.renameSync(f + '.tmp', f); // atomic, so a reader never sees a half-written page
+    return send(res, 200, { path: `/${slug}/testsite`, testSite: testInfo(user) });
+  }
+  if (m === 'DELETE' && p === '/api/testsite') {
+    if (!user) throw fail(401, 'Please sign in.');
+    fs.rmSync(testFile(user), { force: true });
+    return send(res, 200, { ok: true, testSite: null });
   }
 
   if (m === 'GET' && p === '/api/uploads') {
